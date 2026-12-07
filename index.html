@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d90016">
+<title>Prito Danu - Motor Honda Jogja</title>
+<meta name="description" content="Daftar harga motor Honda wilayah DIY &amp; Jawa Tengah, simulasi cicilan, dan cara order langsung via WhatsApp bersama Prito Danu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e0001b;--red2:#a5000f;--ink:#15171c;--mute:#6b7080;--line:#e5e7ec;--soft:#f3f4f7;--pink:#fff0f2;--green:#1fa855}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#e9ebef;color:var(--ink);font:16px/1.45 Barlow,Arial,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-appearance:none}
+.app{max-width:560px;margin:0 auto;min-height:100vh;background:#f6f7f9 linear-gradient(160deg,#fff 0,#f6f7f9 40%);padding-bottom:calc(92px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+.it{font-style:italic;font-weight:900;letter-spacing:-.3px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 20px rgba(20,25,40,.08);margin:0 14px 14px;position:relative;overflow:hidden}
+.sub{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* header */
+.top{background:linear-gradient(120deg,var(--red2) 0,var(--red) 45%,#ff2a3d 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 50px;position:relative;overflow:hidden}
+.top:before,.top:after{content:"";position:absolute;background:rgba(255,255,255,.12);transform:skewX(-28deg)}
+.top:before{left:-30px;bottom:0;width:60%;height:26px}
+.top:after{right:24%;top:-20px;width:34px;height:200px}
+.tugu{position:absolute;right:6px;bottom:28px;width:110px;height:130px;opacity:.95}
+.who{position:relative;z-index:1;max-width:70%}
+.who h1{margin:0;font-size:clamp(30px,9vw,40px);line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.wa-pill{display:inline-flex;align-items:center;gap:7px;margin-top:8px;background:#fff;color:var(--red);font-weight:800;font-style:italic;font-size:19px;padding:5px 14px 5px 6px;border-radius:99px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.wa-pill i{width:28px;height:28px;border-radius:50%;background:var(--green);display:inline-block;position:relative}
+.wa-pill i svg{position:absolute;left:5px;top:5px;width:18px;height:18px;color:#fff}
+.slogan{margin-top:8px;font-size:15px;font-weight:700;font-style:italic;opacity:.95}
+
+/* search */
+.search{margin:-30px 14px 14px;position:relative;z-index:3}
+.sbox{display:-webkit-box;display:flex;align-items:center;background:#fff;border-radius:16px;box-shadow:0 8px 22px rgba(20,25,40,.14);padding:6px 6px 6px 14px}
+.sbox input{-webkit-box-flex:1;flex:1;border:0;outline:0;height:44px;font-size:17px;background:transparent}
+.sbox button{width:52px;height:44px;border:0;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center}
+.sbox svg{width:22px;height:22px}
+.sug{display:none;position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#fff;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.18);max-height:300px;overflow:auto}
+.sug button{display:-webkit-box;display:flex;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--soft);background:#fff;padding:12px 16px;font-weight:700;text-align:left}
+.sug span{color:var(--mute);font-weight:600;white-space:nowrap;margin-left:10px}
+
+.view{display:none}.view.on{display:block}
+
+/* featured */
+.feat{padding:16px;background:#fff linear-gradient(115deg,#fff 0,#fff 55%,#fdeef0 100%)}
+.feat:before{content:"";position:absolute;right:-40px;top:-30px;width:170px;height:34px;background:var(--red);transform:rotate(-24deg);opacity:.9}
+.feat:after{content:"";position:absolute;right:-30px;bottom:-14px;width:150px;height:22px;background:var(--red);transform:rotate(-14deg)}
+.fgrid{display:-webkit-box;display:flex;gap:12px;align-items:center;position:relative;z-index:1}
+.pic{-webkit-box-flex:0;flex:0 0 46%;height:170px;position:relative;display:grid;place-items:center}
+.pic svg{width:100%;height:auto}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.pic.has img{display:block}.pic.has svg{display:none}
+.finfo{-webkit-box-flex:1;flex:1}
+.fname{font-size:clamp(24px,7vw,32px);line-height:1;margin:0;text-transform:uppercase}
+.ftag{font-weight:700;font-style:italic;font-size:15px;margin-top:4px}
+.stats{display:-webkit-box;display:flex;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.stats div{-webkit-box-flex:1;flex:1;text-align:center;font-size:12px;color:var(--mute);line-height:1.2}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.prow{display:-webkit-box;display:flex;margin-top:14px;position:relative;z-index:1;border-top:1px solid var(--line);padding-top:12px}
+.prow div{-webkit-box-flex:1;flex:1}.prow div+div{border-left:1px solid var(--line);padding-left:14px}
+.prow small{display:block;font-size:15px;font-weight:600}
+.prow b{font-size:clamp(20px,6vw,26px);font-weight:800;font-style:italic;white-space:nowrap}
+.prow .d b{color:var(--red)}
+.seg{display:-webkit-box;display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-top:12px;position:relative;z-index:1}
+.seg button{-webkit-box-flex:1;flex:1;border:0;background:none;height:38px;border-radius:9px;font-weight:700;color:var(--mute)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+
+/* dp */
+.dp{padding:16px}
+.dph{display:-webkit-box;display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.wallet{width:46px;height:46px;border-radius:12px;background:var(--red);display:grid;place-items:center;flex:none}
+.wallet svg{width:26px;height:26px}
+.dph h2{margin:0;font-size:22px;font-weight:800;line-height:1.1}
+.dpin{position:relative}
+.dpin span{position:absolute;left:16px;top:13px;font-size:26px;font-weight:700;color:var(--mute)}
+.dpin input{width:100%;height:62px;border:1.5px solid #d6d9e0;border-radius:14px;padding:0 54px 0 58px;font-size:30px;font-weight:800;background:#fff}
+.dpin button{position:absolute;right:10px;top:13px;width:36px;height:36px;border:0;border-radius:50%;background:#8a8f99;color:#fff;font-size:20px;line-height:36px;padding:0}
+.chips{display:-webkit-box;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{-webkit-box-flex:1;flex:1 1 60px;height:42px;border:1px solid var(--line);border-radius:99px;background:var(--soft);font-weight:700;font-size:16px}
+.chips button.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 10px rgba(224,0,27,.3)}
+
+/* result */
+.res .rh{background:linear-gradient(110deg,var(--red2),var(--red) 70%,#ff3346);color:#fff;padding:12px 16px;display:-webkit-box;display:flex;align-items:center;gap:10px}
+.res .rh svg{width:28px;height:28px;flex:none}
+.res .rh h2{margin:0;font-size:22px;-webkit-box-flex:1;flex:1;line-height:1.1}
+.res .rh small{font-size:12px;font-style:italic;font-weight:600;opacity:.9;text-align:right}
+.tens{display:-webkit-box;display:flex;gap:10px;padding:14px}
+.ten{-webkit-box-flex:1;flex:1;border-radius:14px;overflow:hidden;border:1.5px solid #ffc3cb;background:var(--pink);text-align:center}
+.ten h3{margin:0;background:var(--red);color:#fff;font-size:18px;padding:6px 4px}
+.ten strong{display:block;color:var(--red);font-size:clamp(20px,6.2vw,32px);font-style:italic;font-weight:900;padding:8px 4px 0;white-space:nowrap}
+.ten span{display:block;font-weight:700;font-style:italic;padding-bottom:10px}
+table{width:100%;border-collapse:collapse}
+.tbl{margin:0 14px 14px;width:calc(100% - 28px);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tbl th{background:var(--red);color:#fff;font-size:15px;padding:7px 6px}
+.tbl td{text-align:center;padding:7px 6px;font-weight:700;border-top:1px solid var(--line);white-space:nowrap}
+.tbl tr:nth-child(even) td{background:#fafafb}
+.note{margin:0 14px 14px;background:#eef0f3;border-radius:14px;padding:11px 14px 11px 46px;font-size:13px;line-height:1.45;position:relative}
+.note:before{content:"i";position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:#2a2d34;color:#fff;font-weight:800;text-align:center;line-height:24px;font-style:italic}
+.hash{margin:0 14px 14px;background:linear-gradient(110deg,var(--red2),var(--red));color:#fff;border-radius:18px;padding:16px;display:-webkit-box;display:flex;align-items:center;gap:12px;text-decoration:none;-webkit-transform:skewY(-2deg);transform:skewY(-2deg)}
+.hash div{-webkit-box-flex:1;flex:1;font-size:24px;line-height:1.05}
+.hash span{background:#fff;color:var(--red);font-weight:800;border-radius:10px;padding:9px 12px;white-space:nowrap;font-size:14px}
+
+/* produk */
+.ph{margin:0 14px 10px}.ph h2{margin:0;font-size:28px}
+.fams{display:-webkit-box;display:flex;gap:8px;overflow-x:auto;padding:0 14px 4px;margin-bottom:10px;-webkit-overflow-scrolling:touch}
+.fams button{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-weight:700}
+.fams button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grp{margin:12px 18px 6px;font-weight:800;font-style:italic;color:var(--red);font-size:18px}
+.pi{display:-webkit-box;display:flex;align-items:center;gap:12px;width:calc(100% - 28px);margin:0 14px 8px;background:#fff;border:0;border-radius:16px;padding:10px 12px;text-align:left;box-shadow:0 3px 10px rgba(20,25,40,.06)}
+.pi .ic{flex:none;width:70px;height:50px;position:relative;display:grid;place-items:center}
+.pi .ic svg{width:66px;height:44px}.pi .ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.pi .ic.has img{display:block}.pi .ic.has svg{display:none}
+.pi .t{-webkit-box-flex:1;flex:1}
+.pi h3{margin:0;font-size:17px;font-weight:800;line-height:1.15}
+.pi .o{font-size:14px;color:var(--mute)}.pi .o b{color:var(--ink)}
+.pi .c{text-align:right;font-size:12px;color:var(--mute);line-height:1.2}
+.pi .c strong{display:block;color:var(--red);font-size:17px;font-style:italic;white-space:nowrap}
+
+/* simulasi */
+.mx{padding:14px}
+.mx h3{margin:0 0 8px;font-size:20px}
+.mx td,.mx th{padding:9px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);font-size:15px}
+.mx th{font-size:13px;color:var(--mute);text-align:right}.mx td:first-child,.mx th:first-child{text-align:left}
+.mx tr.on td{background:var(--pink);font-weight:800}
+.mx tbody tr{cursor:pointer}
+
+/* kontak */
+.prof{padding:18px;text-align:center;background:linear-gradient(140deg,var(--red2),var(--red));color:#fff}
+.prof .av{width:72px;height:72px;border-radius:50%;background:#fff;color:var(--red);margin:0 auto 8px;display:grid;place-items:center;font-size:30px}
+.prof h2{margin:0;font-size:30px}
+.btnwa{display:-webkit-box;display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:17px;text-decoration:none;margin-top:14px}
+.btnwa svg{width:22px;height:22px}
+.steps{list-style:none;margin:0;padding:16px}
+.steps li{display:-webkit-box;display:flex;gap:12px;padding-bottom:14px}
+.steps .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;text-align:center;line-height:36px;font-style:italic}
+.steps h3{margin:5px 0 2px;font-size:17px}.steps p{margin:0;color:var(--mute);font-size:14px}
+.docs{display:-webkit-box;display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.docs span{flex:1 1 45%;background:var(--soft);border-radius:10px;padding:9px 12px;font-weight:600;font-size:15px}
+.docs span:before{content:"\2713  ";color:var(--green);font-weight:800}
+
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.08);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+.bnav div{max-width:560px;margin:0 auto;display:-webkit-box;display:flex}
+.bnav a{-webkit-box-flex:1;flex:1;text-align:center;text-decoration:none;color:#555b66;font-weight:600;font-size:15px;padding:10px 2px 8px;position:relative}
+.bnav a svg{display:block;width:28px;height:28px;margin:0 auto 2px}
+.bnav a.on{color:var(--red);font-weight:800}
+.bnav a.on:after{content:"";position:absolute;left:22%;right:22%;bottom:3px;height:3px;border-radius:2px;background:var(--red)}
+.pop{-webkit-animation:pop .35s ease;animation:pop .35s ease}
+@-webkit-keyframes pop{0%{-webkit-transform:scale(.96);opacity:.6}100%{-webkit-transform:none;opacity:1}}
+@keyframes pop{0%{transform:scale(.96);opacity:.6}100%{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<symbol id="wai" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+<symbol id="scoot" viewBox="0 0 120 80"><ellipse cx="60" cy="73" rx="50" ry="4" fill="rgba(0,0,0,.14)"/><circle cx="26" cy="58" r="13" fill="#23262d"/><circle cx="26" cy="58" r="5" fill="#9aa0ab"/><circle cx="94" cy="58" r="13" fill="#23262d"/><circle cx="94" cy="58" r="5" fill="#9aa0ab"/><path d="M14 52c2-12 12-18 26-18h22c4 0 6-3 8-7l4-9h8l-4 14c8 3 14 9 16 19H82c-2-7-7-11-14-11H50c-6 0-10 4-12 11H14Z" fill="#e0001b"/><path d="M14 52c2-12 12-18 26-18h6c-10 2-16 8-18 18Z" fill="rgba(255,255,255,.3)"/><path d="M44 34c3-6 9-9 18-9h8l-3 9H44Z" fill="#1d2027"/><path d="M76 18l6-10h8" stroke="#1d2027" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M84 34l10 18" stroke="#1d2027" stroke-width="4" stroke-linecap="round"/><rect x="86" y="24" width="8" height="5" rx="2" fill="#ffd34d"/></symbol>
+<symbol id="trail" viewBox="0 0 120 80"><ellipse cx="60" cy="73" rx="50" ry="4" fill="rgba(0,0,0,.14)"/><circle cx="24" cy="56" r="15" stroke="#23262d" stroke-width="6" fill="none"/><circle cx="96" cy="56" r="15" stroke="#23262d" stroke-width="6" fill="none"/><path d="M24 56l20-22h30l22 22" stroke="#1d2027" stroke-width="4" stroke-linejoin="round" fill="none"/><path d="M38 30c6-6 14-8 26-8h14l-6 12H42Z" fill="#e0001b"/><path d="M74 22l8-12h10" stroke="#1d2027" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M84 14l12 6" stroke="#e0001b" stroke-width="6" stroke-linecap="round"/></symbol>
+</svg>
+<div class="app">
+
+<header class="top">
+  <svg class="tugu" viewBox="0 0 110 130" aria-hidden="true">
+    <g fill="rgba(255,255,255,.9)">
+      <rect x="20" y="118" width="70" height="8" rx="1"/><rect x="28" y="110" width="54" height="9"/>
+      <rect x="36" y="82" width="38" height="29" rx="2"/><rect x="40" y="76" width="30" height="7"/>
+      <path d="M44 76 49 28h12l5 48Z"/><path d="M47 28h16l-3-8h-10Z"/>
+      <path d="M55 2c3 6 5 10 5 13a5 5 0 0 1-10 0c0-3 2-7 5-13Z"/>
+    </g>
+    <g fill="rgba(165,0,15,.55)"><rect x="50" y="88" width="10" height="14" rx="5"/><rect x="51" y="40" width="8" height="2"/><rect x="51" y="56" width="8" height="2"/></g>
+  </svg>
+  <div class="who">
+    <h1 class="it">PRITO DANU</h1>
+    <a class="wa-pill" href="https://wa.me/6282253834240" target="_blank" rel="noopener"><i><svg><use href="#wai" xlink:href="#wai"/></svg></i>0822 5383 4240</a>
+    <div class="slogan">Solusi Motor Honda Untuk Anda</div>
+  </div>
+</header>
+
+<div class="search">
+  <div class="sbox">
+    <input id="q" placeholder="Cari tipe motor Honda..." autocomplete="off" aria-label="Cari tipe motor">
+    <button type="button" id="qbtn" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  </div>
+  <div class="sug" id="sug"></div>
+</div>
+
+<!-- BERANDA -->
+<section class="view" id="v-beranda">
+  <div class="card feat">
+    <div class="fgrid">
+      <div class="pic" id="fpic"></div>
+      <div class="finfo">
+        <h2 class="fname it" id="fname"></h2>
+        <div class="ftag">Simulasi kredit motor Honda</div>
+        <div class="stats"><div><b id="fdp0"></b>DP mulai</div><div><b id="fang"></b>Cicilan mulai</div></div>
+      </div>
+    </div>
+    <div class="prow"><div><small id="flab">Harga OTR DIY</small><b id="fotr"></b></div><div class="d"><small>Diskon</small><b id="fdisc"></b></div></div>
+    <div class="seg" id="seg1"><button type="button" data-r="1" class="on">DIY</button><button type="button" data-r="2">Jawa Tengah</button></div>
+  </div>
+
+  <div class="card dp">
+    <div class="dph"><div class="wallet"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 6a2 2 0 0 1 2-2h11v3h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm2 0v1h9V6Zm10 6a1.5 1.5 0 1 0 0 3h2v-3Z"/></svg></div>
+      <div><h2>Uang Muka (DP)</h2><div class="sub">Masukkan nominal DP sesuai kebutuhan Anda</div></div></div>
+    <div class="dpin"><span>Rp</span><input id="dp" inputmode="numeric" autocomplete="off" aria-label="Uang muka"><button type="button" id="dpx" aria-label="Hapus DP">×</button></div>
+    <div class="chips" id="chips"><button type="button" data-dp="1000000">1 Jt</button><button type="button" data-dp="1500000">1,5 Jt</button><button type="button" data-dp="2000000">2 Jt</button><button type="button" data-dp="2500000">2,5 Jt</button><button type="button" data-dp="3000000">3 Jt</button></div>
+  </div>
+
+  <div class="card res">
+    <div class="rh"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M11 11h2M14 11h2M8 14h2M11 14h2M14 14h2M8 17h2M11 17h2M14 17h2"/></svg><h2 class="it">Hasil Simulasi Angsuran</h2><small>Estimasi berdasarkan<br>tabel promo</small></div>
+    <div class="tens" id="tens">
+      <div class="ten"><h3 class="it">Tenor 35 Bulan</h3><strong id="p35"></strong><span>per bulan</span></div>
+      <div class="ten"><h3 class="it">Tenor 41 Bulan</h3><strong id="p41"></strong><span>per bulan</span></div>
+    </div>
+    <table class="tbl"><thead><tr><th>Tenor</th><th>DP</th><th>Angsuran / Bulan</th></tr></thead><tbody><tr><td>35 Bulan</td><td id="t1"></td><td id="t35"></td></tr><tr><td>41 Bulan</td><td id="t2"></td><td id="t41"></td></tr></tbody></table>
+  </div>
+  <div class="note"><b>Catatan:</b> Angsuran merupakan estimasi dengan penyesuaian sederhana dari tabel promo awal, bukan angka resmi leasing. Angsuran aktual dapat berbeda karena kebijakan pembiayaan, biaya, dan program promo.</div>
+  <a class="hash" id="ask" href="https://wa.me/6282253834240" target="_blank" rel="noopener"><div class="it">#CariHonda<br>Di Prito Danu</div><span>Ajukan via WA</span></a>
+</section>
+
+<!-- PRODUK -->
+<section class="view" id="v-produk">
+  <div class="ph"><h2 class="it">Daftar Harga</h2><div class="sub">Ketuk tipe motor untuk menghitung cicilannya.</div></div>
+  <div class="seg" id="seg2" style="margin:0 14px 10px"><button type="button" data-r="1" class="on">DIY</button><button type="button" data-r="2">Jawa Tengah</button></div>
+  <div class="fams" id="fams"></div>
+  <div id="plist"></div>
+</section>
+
+<!-- SIMULASI -->
+<section class="view" id="v-simulasi">
+  <div class="ph"><h2 class="it">Tabel Simulasi</h2><div class="sub">Bandingkan beberapa pilihan DP sekaligus.</div></div>
+  <div class="fams" id="sfams"></div>
+  <div class="fams" id="svars"></div>
+  <div class="card mx">
+    <h3 class="it" id="mxname"></h3>
+    <div class="sub" id="mxotr" style="margin-bottom:8px"></div>
+    <table><thead><tr><th>DP</th><th>35 bulan</th><th>41 bulan</th></tr></thead><tbody id="mx"></tbody></table>
+    <div class="sub" style="margin-top:10px">Ketuk salah satu baris untuk memakai DP itu di Beranda.</div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section class="view" id="v-kontak">
+  <div class="card prof">
+    <div class="av it">PD</div>
+    <h2 class="it">PRITO DANU</h2>
+    <div>Sales Motor Honda · DIY &amp; Jawa Tengah</div>
+    <a class="btnwa" href="https://wa.me/6282253834240" target="_blank" rel="noopener"><svg><use href="#wai" xlink:href="#wai"/></svg>Chat WA 0822 5383 4240</a>
+  </div>
+  <div class="card">
+    <div class="ph" style="margin:16px 16px 0"><h2 class="it" style="font-size:24px">Cara Order</h2></div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><h3>Pilih motor &amp; hitung cicilan</h3><p>Cek daftar harga, lalu atur DP di Beranda.</p></div></li>
+      <li><span class="n">2</span><div><h3>Chat Prito via WhatsApp</h3><p>Tekan "Ajukan via WA". Tipe, DP, dan angsuran otomatis terkirim.</p></div></li>
+      <li><span class="n">3</span><div><h3>Kirim foto dokumen</h3><p>Siapkan dokumen di bawah ini untuk pengajuan kredit.</p></div></li>
+      <li><span class="n">4</span><div><h3>Survei &amp; persetujuan leasing</h3><p>Petugas leasing menghubungi untuk survei. Prito bantu pantau prosesnya.</p></div></li>
+      <li><span class="n">5</span><div><h3>Bayar DP, motor siap</h3><p>Setelah disetujui, bayar DP dan motor dikirim atau diambil sesuai kesepakatan.</p></div></li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="ph" style="margin:16px 16px 10px"><h2 class="it" style="font-size:22px">Dokumen yang Umumnya Diperlukan</h2></div>
+    <div class="docs"><span>KTP pemohon</span><span>KTP suami/istri</span><span>Kartu Keluarga</span><span>Bukti penghasilan</span><span>Rekening listrik/PBB</span><span>Nomor HP aktif</span></div>
+    <p class="sub" style="margin:0 16px 16px">Persyaratan bisa berbeda tiap leasing. Konfirmasi ke Prito sebelum mengirim. Mau beli tunai? Chat Prito untuk harga dan promo tunai.</p>
+  </div>
+  <p class="sub" style="text-align:center">Harga dan promo dapat berubah sewaktu-waktu.</p>
+</section>
+</div>
+
+<nav class="bnav"><div>
+  <a href="#beranda" data-v="beranda"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3Z"/></svg>Beranda</a>
+  <a href="#produk" data-v="produk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>Produk</a>
+  <a href="#simulasi" data-v="simulasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M11 11h2M14 11h2M8 14h2M11 14h2M14 14h2M8 17h2M11 17h2M14 17h2"/></svg>Simulasi</a>
+  <a href="#kontak" data-v="kontak"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8Z"/></svg>Kontak Saya</a>
+</div></nav>
+
+<script>
+(function(){
+// [nama, OTR DIY, OTR Jateng, diskon, DP dasar tabel, angsuran 35, angsuran 41, DP awal]
+var D=[
+["BEAT CBS",20360000,21270000,1400000,500000,786000,771000,1000000],
+["BEAT DELUXE",21200000,22070000,1400000,500000,823000,745000,1000000],
+["BEAT DELUXE SK",21800000,22670000,1400000,500000,858000,755000,1000000],
+["BEAT STREET",21160000,22120000,1400000,500000,836000,755000,1000000],
+["GENIO CBS SC",21560000,22660000,1300000,500000,850000,770000,1000000],
+["GENIO ISS",21860000,22870000,1300000,500000,858000,777000,1000000],
+["SCOOPY STD",23940000,25370000,1400000,600000,973000,880000,1100000],
+["SCOOPY REMOTE",24820000,26250000,1400000,600000,1012000,915000,1100000],
+["VARIO 125 CBS",25420000,26530000,1400000,700000,1001000,905000,1300000],
+["VARIO 125 ISS",27220000,28430000,1400000,700000,1096000,992000,1500000],
+["VARIO 125 STREET",27680000,28950000,3500000,700000,1035000,956000,1500000],
+["VARIO 160 CBS",29010000,30270000,1700000,800000,1146000,1036000,1500000],
+["VARIO 160 CBS NITRO",29260000,30520000,1700000,800000,1156000,1046000,1500000],
+["VARIO 160 ABS",31940000,33360000,1700000,800000,1283000,1160000,1700000],
+["STYLO 160 CBS",30020000,31520000,300000,1000000,1240000,1122000,2500000],
+["STYLO 160 ABS",32970000,34580000,300000,1000000,1370000,1239000,2700000],
+["STYLO 160 ABS SC",34570000,36180000,300000,1000000,1419000,1284000,2800000],
+["PCX 160 CBS",34960000,36640000,1800000,1500000,1410000,1276000,2100000],
+["PCX 160 ABS",38410000,40380000,1800000,1500000,1561000,1413000,2500000],
+["PCX 160 ROADSYNC",41500000,43540000,1800000,1500000,1675000,1515000,2900000],
+["ADV 160 CBS",36900000,38830000,1300000,2000000,1494000,1350000,2400000],
+["ADV 160 ABS",39740000,41950000,1300000,2000000,1618000,1464000,2700000],
+["ADV 160 ROADSYNC",41260000,43720000,1300000,2000000,1624000,1524000,2900000],
+["CRF 150 L",37980000,40210000,1300000,1500000,1533000,1388000,1500000]
+];
+var WA="6282253834240";
+function el(id){return document.getElementById(id)}
+function each(l,f){Array.prototype.forEach.call(l,f)}
+function dots(n){n=Math.round(n);var s=String(Math.abs(n)),o="";while(s.length>3){o="."+s.slice(-3)+o;s=s.slice(0,-3)}return (n<0?"-":"")+s+o}
+function rp(n){return "Rp"+dots(n)}
+function jt(n){return String(Math.round(n/1e4)/100).replace(".",",")+" Jt"}
+function num(v){return Number(String(v).replace(/\D/g,""))||0}
+function fam(n){return n.split(" ")[0]}
+function find(f){for(var i=0;i<D.length;i++)if(f(D[i]))return D[i]}
+function up(e,s){while(e&&e!==document){if((e.matches||e.webkitMatchesSelector||e.msMatchesSelector).call(e,s))return e;e=e.parentNode}return null}
+function slug(n){return n.replace(/\s+/g,"-")}
+function ang(x,dp,t){return Math.max(0,Math.round(((t===35?x[5]:x[6])-(dp-x[4])/t)/1000)*1000)}
+function setOn(l,f){each(l,function(b){if(f(b))b.classList.add("on");else b.classList.remove("on")})}
+var FAMS=[];each(D,function(x){if(FAMS.indexOf(fam(x[0]))<0)FAMS.push(fam(x[0]))});
+
+// foto: upload ke folder "foto" dengan nama seperti VARIO-125-ISS.jpg
+function picHTML(x){var id=fam(x[0])==="CRF"?"trail":"scoot";return '<svg viewBox="0 0 120 80"><use href="#'+id+'" xlink:href="#'+id+'"/></svg><img alt="" data-src="foto/'+slug(x[0])+'.jpg">'}
+function loadPics(root){each(root.querySelectorAll("img[data-src]"),function(im){im.onload=function(){im.parentNode.classList.add("has")};im.src=im.getAttribute("data-src");im.removeAttribute("data-src")})}
+
+var region=1,pf="",sel=D[9],dp=2000000;
+
+function update(){
+  var a35=ang(sel,dp,35),a41=ang(sel,dp,41),reg=region===1?"DIY":"Jawa Tengah";
+  el("fname").textContent=sel[0];el("flab").textContent="Harga OTR "+(region===1?"DIY":"Jateng");
+  el("fotr").textContent=rp(sel[region]);el("fdisc").textContent=rp(sel[3]);
+  el("fdp0").textContent=jt(sel[7]);el("fang").textContent=rp(ang(sel,sel[7],41));
+  el("p35").textContent=rp(a35);el("p41").textContent=rp(a41);
+  el("t1").textContent=el("t2").textContent=rp(dp);el("t35").textContent=rp(a35);el("t41").textContent=rp(a41);
+  if(num(el("dp").value)!==dp)el("dp").value=dp?dots(dp):"";
+  setOn(document.querySelectorAll("[data-dp]"),function(b){return +b.getAttribute("data-dp")===dp});
+  setOn(document.querySelectorAll("[data-r]"),function(b){return +b.getAttribute("data-r")===region});
+  var msg="Halo Prito, saya tertarik "+sel[0]+" (wilayah "+reg+"). DP "+rp(dp)+", estimasi angsuran 35 bulan "+rp(a35)+" atau 41 bulan "+rp(a41)+". Bagaimana cara ordernya?";
+  el("ask").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+  renderMx();
+}
+function choose(x,go){
+  sel=x;dp=x[7];el("fpic").innerHTML=picHTML(x);loadPics(el("fpic"));update();renderPicker();
+  var t=el("tens");t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");
+  if(go){location.hash="beranda";window.scrollTo(0,0)}
+}
+function renderList(){
+  var h='<button type="button" class="'+(pf===""?"on":"")+'" data-pf="">Semua</button>';
+  each(FAMS,function(f){h+='<button type="button" class="'+(pf===f?"on":"")+'" data-pf="'+f+'">'+f+'</button>'});
+  el("fams").innerHTML=h;
+  var o="",last="";
+  each(D,function(x){var f=fam(x[0]);if(pf&&f!==pf)return;if(!pf&&f!==last)o+='<div class="grp">'+f+'</div>';last=f;
+    o+='<button type="button" class="pi" data-h="'+x[0]+'"><span class="ic">'+picHTML(x)+'</span><span class="t"><h3>'+x[0]+'</h3><span class="o">OTR <b>'+rp(x[region])+'</b><br>Diskon '+rp(x[3])+'</span></span><span class="c">mulai<strong>'+rp(ang(x,x[7],41))+'</strong>/bln</span></button>'});
+  el("plist").innerHTML=o;loadPics(el("plist"));
+}
+function renderPicker(){
+  var sf=fam(sel[0]),h="",v="";
+  each(FAMS,function(f){h+='<button type="button" class="'+(f===sf?"on":"")+'" data-sf="'+f+'">'+f+'</button>'});
+  each(D,function(x){if(fam(x[0])===sf)v+='<button type="button" class="'+(x===sel?"on":"")+'" data-sv="'+x[0]+'" style="'+(x===sel?"background:var(--red);border-color:var(--red)":"")+'">'+(x[0].slice(sf.length+1)||x[0])+'</button>'});
+  el("sfams").innerHTML=h;el("svars").innerHTML=v;
+}
+function renderMx(){
+  el("mxname").textContent=sel[0];el("mxotr").textContent="OTR "+(region===1?"DIY":"Jawa Tengah")+" "+rp(sel[region])+" · Diskon "+rp(sel[3]);
+  var L=[1000000,1500000,2000000,2500000,3000000,3500000,4000000,5000000];if(L.indexOf(sel[7])<0)L.push(sel[7]);L.sort(function(a,b){return a-b});
+  var o="";each(L,function(d){o+='<tr data-mx="'+d+'" class="'+(d===dp?"on":"")+'"><td>'+rp(d)+'</td><td>'+rp(ang(sel,d,35))+'</td><td>'+rp(ang(sel,d,41))+'</td></tr>'});
+  el("mx").innerHTML=o;
+}
+
+// search
+function sugg(){
+  var q=el("q").value.toLowerCase().replace(/^\s+|\s+$/g,""),s=el("sug"),o="",n=0;
+  if(q)each(D,function(x){if(n<10&&x[0].toLowerCase().indexOf(q)>=0){n++;o+='<button type="button" data-h="'+x[0]+'">'+x[0]+'<span>'+rp(x[region])+'</span></button>'}});
+  s.innerHTML=o||(q?'<button type="button" disabled>Tipe tidak ditemukan</button>':"");s.style.display=q?"block":"none";
+}
+el("q").addEventListener("input",sugg);
+el("qbtn").addEventListener("click",function(){var q=el("q").value.toLowerCase();var x=q&&find(function(x){return x[0].toLowerCase().indexOf(q)>=0});if(x){el("q").value="";el("sug").style.display="none";choose(x,true)}else el("q").focus()});
+
+document.addEventListener("click",function(e){
+  if(!up(e.target,".search"))el("sug").style.display="none";
+  var t=up(e.target,"button")||up(e.target,"tr[data-mx]");if(!t)return;
+  var g=function(k){return t.getAttribute("data-"+k)};
+  if(g("h")){el("q").value="";el("sug").style.display="none";choose(find(function(x){return x[0]===g("h")}),true)}
+  else if(g("pf")!==null){pf=g("pf");renderList()}
+  else if(g("sf")){var sf=g("sf");choose(find(function(x){return fam(x[0])===sf}))}
+  else if(g("sv"))choose(find(function(x){return x[0]===g("sv")}));
+  else if(g("r")){region=+g("r");renderList();update()}
+  else if(g("dp")){dp=+g("dp");update()}
+  else if(g("mx")){dp=+g("mx");update();location.hash="beranda";window.scrollTo(0,0)}
+});
+el("dp").addEventListener("input",function(){dp=num(el("dp").value);el("dp").value=dp?dots(dp):"";update()});
+el("dpx").addEventListener("click",function(){dp=0;el("dp").value="";update();el("dp").focus()});
+
+// tabs
+function route(){
+  var v=location.hash.replace("#","");if(["beranda","produk","simulasi","kontak"].indexOf(v)<0)v="beranda";
+  each(document.querySelectorAll(".view"),function(s){if(s.id==="v-"+v)s.classList.add("on");else s.classList.remove("on")});
+  setOn(document.querySelectorAll(".bnav a"),function(a){return a.getAttribute("data-v")===v});
+}
+window.addEventListener("hashchange",function(){route();window.scrollTo(0,0)});
+
+renderList();choose(sel);dp=2000000;update();route();
+})();
+</script>
+</body>
+</html>
