@@ -1,0 +1,16 @@
+{
+  "name": "Sales Ku PRITO Honda Jogja",
+  "short_name": "PRITO Honda",
+  "description": "Katalog harga OTR Yogyakarta & simulasi kredit motor Honda - PRITO HONDA JOGJA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F5F7",
+  "theme_color": "#C8102E",
+  "lang": "id",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
